@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena Usaha | Spesialis Kusen & Batu Alam</title>
+    
+    <!-- Menggunakan Tailwind CSS untuk styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Konfigurasi Tema Tailwind (Berdasarkan logo) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'arena-blue': '#22389d', /* Warna biru dari logo */
+                        'arena-dark': '#1a202c',
+                        'arena-gray': '#718096',
+                        'arena-light': '#f7fafc',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'], /* Font yang modern dan bersih */
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Import Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Efek hover untuk kartu produk/portofolio */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Banner Gradient */
+        .hero-gradient {
+            background: linear-gradient(to right, rgba(34, 56, 157, 0.9), rgba(26, 32, 44, 0.8));
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-arena-dark">
+
+    <header class="fixed w-full top-0 z-50 bg-white shadow-md transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center gap-3">
+                        <img class="h-12 w-auto" src="Logo-01_2.png" alt="Arena Usaha Logo">
+                        <!-- Teks logo disembunyikan di mobile agar lebih rapi jika logo sudah ada teks, atau bisa dimunculkan jika logo hanya icon -->
+                    </a>
+                </div>
+                
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#beranda" class="text-gray-700 hover:text-arena-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">Beranda</a>
+                    <a href="#tentang" class="text-gray-700 hover:text-arena-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">Tentang Kami</a>
+                    <a href="#produk" class="text-gray-700 hover:text-arena-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">Produk</a>
+                    <a href="#portofolio" class="text-gray-700 hover:text-arena-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">Portofolio</a>
+                    <a href="#kontak" class="text-gray-700 hover:text-arena-blue px-3 py-2 rounded-md text-sm font-medium transition-colors">Kontak</a>
+                </nav>
+                
+                <!-- Tombol CTA Desktop -->
+                <div class="hidden md:flex items-center">
+                    <a href="https://wa.me/6285166146911?text=Halo%20Arena%20Usaha,%20saya%20ingin%20konsultasi%20mengenai%20produk%20Anda." target="_blank" class="bg-arena-blue text-white px-6 py-2 rounded-full font-semibold hover:bg-blue-800 transition-colors shadow-lg flex items-center gap-2">
+                        <i class="fab fa-whatsapp"></i> Hubungi Kami
+                    </a>
+                </div>
+
+                <!-- Tombol Menu Mobile -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-arena-blue focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile (Tersembunyi by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#beranda" class="mobile-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-arena-blue hover:bg-gray-50">Beranda</a>
+                <a href="#tentang" class="mobile-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-arena-blue hover:bg-gray-50">Tentang Kami</a>
+                <a href="#produk" class="mobile-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-arena-blue hover:bg-gray-50">Produk</a>
+                <a href="#portofolio" class="mobile-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-arena-blue hover:bg-gray-50">Portofolio</a>
+                <a href="#kontak" class="mobile-link block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-arena-blue hover:bg-gray-50">Kontak</a>
+                <a href="https://wa.me/6285166146911?text=Halo%20Arena%20Usaha" target="_blank" class="block w-full text-center mt-4 bg-arena-blue text-white px-6 py-3 rounded-md font-semibold hover:bg-blue-800 transition-colors shadow-md">
+                    <i class="fab fa-whatsapp mr-2"></i> Chat WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="beranda" class="relative pt-20 pb-12 lg:pt-32 lg:pb-24 overflow-hidden min-h-[90vh] flex items-center">
+        <!-- Background Image (menggunakan foto utama Anda) -->
+        <div class="absolute inset-0 z-0">
+            <img src="foto-hero.jpg" alt="Arsitektur Modern" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'" />
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center lg:text-left">
+            <div class="lg:w-2/3">
+                <div class="inline-block mb-4 px-4 py-1.5 bg-yellow-400 text-yellow-900 font-bold rounded-full text-sm uppercase tracking-wider shadow-sm animate-bounce">
+                    <i class="fas fa-gift mr-1"></i> Promo: Gratis Biaya Survei Lokasi!
+                </div>
+                <h1 class="text-4xl tracking-tight font-extrabold text-white sm:text-5xl md:text-6xl lg:leading-tight mb-6">
+                    Solusi Estetika <span class="text-blue-300">Kusen</span> & <span class="text-blue-300">Batu Alam</span> Premium
+                </h1>
+                <p class="mt-3 text-base text-gray-200 sm:text-lg md:mt-5 md:text-xl mb-8 max-w-2xl mx-auto lg:mx-0">
+                    Arena Usaha hadir untuk mewujudkan hunian dan bangunan impian Anda dengan material kualitas terbaik, desain presisi, dan pengerjaan profesional. Cocok untuk renovasi rumah, proyek arsitektur, hingga perumahan.
+                </p>
+                <div class="mt-5 sm:mt-8 flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                    <a href="#portofolio" class="w-full sm:w-auto flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-arena-blue bg-white hover:bg-gray-100 md:py-4 md:text-lg transition-colors shadow-lg">
+                        Lihat Portofolio
+                    </a>
+                    <a href="https://wa.me/6285166146911" target="_blank" class="w-full sm:w-auto flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-arena-blue hover:bg-blue-700 md:py-4 md:text-lg transition-colors shadow-lg">
+                        <i class="fab fa-whatsapp mr-2 text-xl"></i> Konsultasi & Pesan
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Shape Divider Bottom -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-10">
+            <svg class="relative block w-full h-12 md:h-24" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118,130.85,133.4,201.29,119.53,249.26,109.91,291.6,83.1,321.39,56.44Z" fill="#f9fafb"></path>
+            </svg>
+        </div>
+    </section>
+
+    <section id="tentang" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="mb-10 lg:mb-0 relative">
+                    <img class="rounded-lg shadow-xl w-full object-cover h-[400px]" src="foto-tentang.jpg" alt="Tentang Arena Usaha" onerror="this.src='https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80'">
+                </div>
+                
+                <div>
+                    <h2 class="text-base text-arena-blue font-semibold tracking-wide uppercase">Tentang Kami</h2>
+                    <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                        Mitra Terpercaya untuk Detail Bangunan Anda
+                    </p>
+                    <p class="mt-4 max-w-2xl text-lg text-gray-600">
+                        <strong>Arena Usaha</strong> adalah spesialis penyedia dan aplikator produk kusen (Aluminium & Kayu) serta berbagai jenis batu alam berkualitas. Kami berdedikasi untuk memberikan sentuhan estetika dan fungsionalitas terbaik pada setiap proyek bangunan.
+                    </p>
+                    <p class="mt-4 max-w-2xl text-lg text-gray-600">
+                        Target kami adalah membantu pemilik rumah, arsitek, kontraktor, dan developer dalam mewujudkan desain impian mereka dengan material pilihan yang awet dan presisi tinggi.
+                    </p>
+                    
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-arena-blue">
+                                    <i class="fas fa-check-circle text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg leading-6 font-medium text-gray-900">Kualitas Material</h3>
+                                <p class="mt-1 text-sm text-gray-500">Hanya menggunakan bahan pilihan terbaik yang awet dan tahan lama.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-arena-blue">
+                                    <i class="fas fa-tools text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg leading-6 font-medium text-gray-900">Pengerjaan Presisi</h3>
+                                <p class="mt-1 text-sm text-gray-500">Ditangani oleh tenaga ahli berpengalaman untuk hasil yang rapi.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-arena-blue">
+                                    <i class="fas fa-ruler-combined text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg leading-6 font-medium text-gray-900">Gratis Survei</h3>
+                                <p class="mt-1 text-sm text-gray-500">Kami datang ke lokasi Anda untuk pengukuran tanpa biaya tambahan.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-arena-blue">
+                                    <i class="fas fa-handshake text-2xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg leading-6 font-medium text-gray-900">Harga Kompetitif</h3>
+                                <p class="mt-1 text-sm text-gray-500">Solusi terbaik yang disesuaikan dengan anggaran proyek Anda.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="produk" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-base text-arena-blue font-semibold tracking-wide uppercase">Layanan Utama</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Produk & Keahlian Kami
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Menyediakan berbagai pilihan kusen dan batu alam untuk memenuhi kebutuhan arsitektur modern maupun klasik.
+                </p>
+            </div>
+
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Kategori Kusen -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover-card">
+                    <img class="w-full h-64 object-cover" src="foto-kategori-kusen.jpg" alt="Produk Kusen" onerror="this.src='https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                    <div class="p-8">
+                        <div class="w-12 h-12 bg-arena-blue text-white rounded-full flex items-center justify-center mb-4 text-xl shadow-md">
+                            <i class="fas fa-door-open"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Kusen & Pintu Jendela</h3>
+                        <p class="text-gray-600 mb-4">Pembuatan dan pemasangan kusen, pintu, dan jendela dengan material pilihan.</p>
+                        <ul class="space-y-2 text-gray-600 mb-6">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Kusen Aluminium (YKK, Alexindo, inkalum dll)</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Kusen Kayu Solid (Jati, Kamper, dll)</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Pintu Lipat & Pintu Geser</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Kaca Tempered & Laminated</li>
+                        </ul>
+                        <a href="https://wa.me/6285166146911?text=Halo,%20saya%20tertarik%20dengan%20produk%20Kusen." target="_blank" class="text-arena-blue font-semibold hover:text-blue-800 flex items-center">
+                            Pesan Sekarang <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kategori Batu Alam -->
+                <div class="bg-gray-50 rounded-2xl overflow-hidden shadow-lg border border-gray-100 hover-card">
+                    <img class="w-full h-64 object-cover" src="foto-kategori-batualam.jpg" alt="Produk Batu Alam" onerror="this.src='https://images.unsplash.com/photo-1583847268964-b28ce8f300c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                    <div class="p-8">
+                        <div class="w-12 h-12 bg-arena-blue text-white rounded-full flex items-center justify-center mb-4 text-xl shadow-md">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Batu Alam & Pemasangan</h3>
+                        <p class="text-gray-600 mb-4">Suplai berbagai jenis batu alam untuk eksterior dan interior beserta jasa pasang profesional.</p>
+                        <ul class="space-y-2 text-gray-600 mb-6">
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Batu Andesit, Templek, Candi</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Batu Susun Sirih & Cladding</li>
+                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Coating & Perawatan Batu Alam</li>
+                        </ul>
+                        <a href="https://wa.me/6285166146911?text=Halo,%20saya%20tertarik%20dengan%20produk%20Batu%20Alam." target="_blank" class="text-arena-blue font-semibold hover:text-blue-800 flex items-center">
+                            Pesan Sekarang <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portofolio" class="py-20 bg-arena-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-base text-blue-400 font-semibold tracking-wide uppercase">Portofolio</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight sm:text-4xl text-white">
+                    Galeri Proyek Kami
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-gray-400 mx-auto">
+                    Bukti nyata kualitas pengerjaan Arena Usaha di berbagai proyek residensial dan komersial.
+                </p>
+            </div>
+
+            <!-- Filter Portofolio -->
+            <div class="flex justify-center space-x-2 md:space-x-4 mb-10 overflow-x-auto py-2">
+                <button class="filter-btn active bg-arena-blue text-white px-4 py-2 rounded-full text-sm font-medium transition-colors" data-filter="all">Semua</button>
+                <button class="filter-btn bg-gray-800 hover:bg-gray-700 text-gray-300 px-4 py-2 rounded-full text-sm font-medium transition-colors border border-gray-700" data-filter="kusen">Kusen & Pintu</button>
+                <button class="filter-btn bg-gray-800 hover:bg-gray-700 text-gray-300 px-4 py-2 rounded-full text-sm font-medium transition-colors border border-gray-700" data-filter="batualam">Batu Alam</button>
+            </div>
+
+            <!-- Grid Galeri -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+                <!-- Item 1: Kusen -->
+                <div class="portfolio-item kusen group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
+                    <img src="portofolio-kusen-1.jpg" alt="Kusen Aluminium Hitam Minimalis" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500" onerror="this.src='https://images.unsplash.com/photo-1600607688969-a5bfcd64bd28?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="absolute inset-0 bg-black bg-opacity-60 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                        <span class="text-blue-400 text-sm font-bold uppercase tracking-wider mb-1">Kusen Aluminium</span>
+                        <h4 class="text-white text-xl font-bold">Residensial Minimalis</h4>
+                        <p class="text-gray-300 text-sm mt-2">Pemasangan kusen aluminium hitam doff untuk rumah modern.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Batu Alam -->
+                <div class="portfolio-item batualam group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
+                    <img src="portofolio-batualam-1.jpg" alt="Fasad Batu Andesit" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500" onerror="this.src='https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="absolute inset-0 bg-black bg-opacity-60 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                        <span class="text-blue-400 text-sm font-bold uppercase tracking-wider mb-1">Batu Alam</span>
+                        <h4 class="text-white text-xl font-bold">Fasad Rumah Mewah</h4>
+                        <p class="text-gray-300 text-sm mt-2">Aplikasi batu Andesit susun sirih pada dinding depan bangunan.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Kusen -->
+                <div class="portfolio-item kusen group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
+                    <img src="portofolio-kusen-2.jpg" alt="Pintu Kayu Solid" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500" onerror="this.src='https://images.unsplash.com/photo-1534438097544-59918b85590c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="absolute inset-0 bg-black bg-opacity-60 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                        <span class="text-blue-400 text-sm font-bold uppercase tracking-wider mb-1">Kusen Kayu</span>
+                        <h4 class="text-white text-xl font-bold">Pintu Utama Jati</h4>
+                        <p class="text-gray-300 text-sm mt-2">Pembuatan pintu utama dari kayu Jati perhutani ukiran minimalis.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4: Batu Alam -->
+                <div class="portfolio-item batualam group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
+                    <img src="portofolio-batualam-2.jpg" alt="Interior Dinding Batu" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500" onerror="this.src='https://images.unsplash.com/photo-1599581177694-811c750b91e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="absolute inset-0 bg-black bg-opacity-60 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                        <span class="text-blue-400 text-sm font-bold uppercase tracking-wider mb-1">Batu Alam Interior</span>
+                        <h4 class="text-white text-xl font-bold">Aksen Ruang Keluarga</h4>
+                        <p class="text-gray-300 text-sm mt-2">Pemasangan batu templek acak untuk dinding aksen interior.</p>
+                    </div>
+                </div>
+                
+                <!-- Item 5: Kusen -->
+                <div class="portfolio-item kusen group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
+                    <img src="portofolio-kusen-3.jpg" alt="Pintu Lipat Aluminium" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500" onerror="this.src='https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="absolute inset-0 bg-black bg-opacity-60 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                        <span class="text-blue-400 text-sm font-bold uppercase tracking-wider mb-1">Pintu Lipat</span>
+                        <h4 class="text-white text-xl font-bold">Partisi Ruang Kaca</h4>
+                        <p class="text-gray-300 text-sm mt-2">Instalasi pintu lipat aluminium kaca untuk akses taman belakang.</p>
+                    </div>
+                </div>
+
+                <!-- Item 6: Batu Alam -->
+                <div class="portfolio-item batualam group relative overflow-hidden rounded-lg shadow-lg cursor-pointer">
+                    <img src="portofolio-batualam-3.jpg" alt="Area Kolam Renang" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500" onerror="this.src='https://images.unsplash.com/photo-1628744448840-55bdb2497bd4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                    <div class="absolute inset-0 bg-black bg-opacity-60 opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                        <span class="text-blue-400 text-sm font-bold uppercase tracking-wider mb-1">Batu Alam Eksterior</span>
+                        <h4 class="text-white text-xl font-bold">Lantai Area Kolam</h4>
+                        <p class="text-gray-300 text-sm mt-2">Aplikasi batu koral sikat dan Andesit kasar yang anti-slip.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <a href="https://wa.me/6285166146911?text=Halo,%20saya%20ingin%20melihat%20katalog/portofolio%20lebih%20lengkap." target="_blank" class="inline-flex items-center px-6 py-3 border border-gray-600 hover:border-white text-base font-medium rounded-md text-white bg-transparent hover:bg-gray-800 transition-colors">
+                    Minta Katalog Lengkap via WhatsApp <i class="fab fa-whatsapp ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-arena-blue relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 relative z-10 flex flex-col lg:flex-row items-center justify-between">
+            <div class="text-center lg:text-left mb-8 lg:mb-0">
+                <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
+                    <span class="block">Siap Memulai Proyek Anda?</span>
+                    <span class="block text-blue-200 mt-2 text-2xl">Manfaatkan layanan <span class="text-yellow-400 underline decoration-wavy">Gratis Biaya Survei</span> kami.</span>
+                </h2>
+                <p class="mt-4 text-lg leading-6 text-blue-100 max-w-2xl">
+                    Tim kami akan datang ke lokasi Anda, melakukan pengukuran akurat, dan memberikan estimasi biaya secara transparan tanpa ikatan.
+                </p>
+            </div>
+            <div class="flex-shrink-0">
+                <a href="https://wa.me/6285166146911?text=Halo%20Arena%20Usaha,%20saya%20tertarik%20dengan%20promo%20Gratis%20Biaya%20Survei.%20Bisa%20jadwalkan?" target="_blank" class="w-full flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-md text-arena-blue bg-yellow-400 hover:bg-yellow-300 shadow-xl transition-transform hover:scale-105">
+                    <i class="fas fa-calendar-check mr-2"></i> Jadwalkan Survei Sekarang
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-base text-arena-blue font-semibold tracking-wide uppercase">Kontak</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Hubungi Kami
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Punya pertanyaan atau ingin langsung berkonsultasi? Jangan ragu untuk menghubungi kami melalui saluran berikut.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Kontak Cards -->
+                <div class="bg-white rounded-xl shadow-md p-8 text-center hover-card border-t-4 border-arena-blue">
+                    <div class="w-16 h-16 bg-blue-50 text-arena-blue rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Telepon / WhatsApp</h3>
+                    <p class="text-gray-600 mb-4">Konsultasi cepat dan langsung.</p>
+                    <a href="https://wa.me/6285166146911" target="_blank" class="text-xl font-semibold text-arena-blue hover:underline">+62 851-6614-6911</a>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md p-8 text-center hover-card border-t-4 border-arena-blue">
+                    <div class="w-16 h-16 bg-blue-50 text-arena-blue rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Workshop / Kantor</h3>
+                    <p class="text-gray-600 mb-4">Kunjungi kami untuk melihat sampel langsung.</p>
+                    <address class="text-gray-700 not-italic text-sm text-left mx-auto max-w-xs mb-5">
+                        <strong class="text-gray-900">Cabang 1:</strong><br>
+                        Jl. Raya Laswi No.366, Ciheulang, Kec. Ciparay, Kabupaten Bandung, Jawa Barat 40381<br><br>
+                        <strong class="text-gray-900">Cabang 2:</strong><br>
+                        Jl. Terusan Bojongsoang No.114, Baleendah, Kec. Baleendah, Kabupaten Bandung, Jawa Barat 40375
+                    </address>
+                    <a href="https://maps.app.goo.gl/kV7WzkQYnnczqaAn7" target="_blank" class="inline-block text-sm font-semibold text-white bg-arena-blue hover:bg-blue-800 px-5 py-2.5 rounded-full transition-colors shadow-sm">
+                        <i class="fas fa-map-marked-alt mr-2"></i> Buka di Google Maps
+                    </a>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md p-8 text-center hover-card border-t-4 border-arena-blue">
+                    <div class="w-16 h-16 bg-blue-50 text-arena-blue rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Jam Operasional</h3>
+                    <p class="text-gray-600 mb-4">Kami siap melayani Anda pada:</p>
+                    <ul class="text-gray-700 text-sm">
+                        <li class="flex justify-between mb-1"><span>Senin - Jumat:</span> <span>08.00 - 17.00</span></li>
+                        <li class="flex justify-between mb-1"><span>Sabtu:</span> <span>08.00 - 15.00</span></li>
+                        <li class="flex justify-between text-red-500 font-medium"><span>Minggu:</span> <span>Tutup (Atau Janji Temu)</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Map (Optional - menggunakan iframe embed map) -->
+            <div class="mt-12 rounded-xl overflow-hidden shadow-lg h-96 bg-gray-300 relative">
+                <!-- Tombol overlay untuk membuka link spesifik di Maps -->
+                <a href="https://maps.app.goo.gl/kV7WzkQYnnczqaAn7" target="_blank" class="absolute top-4 right-4 bg-white text-arena-blue font-bold px-4 py-2 rounded shadow-lg z-10 hover:bg-gray-100 transition-colors flex items-center">
+                    <i class="fas fa-external-link-alt mr-2"></i> Buka Peta Lebih Besar
+                </a>
+                <!-- Iframe map otomatis mengarah ke Jl Raya Laswi -->
+                <iframe src="https://maps.google.com/maps?q=Jl.%20Raya%20Laswi%20No.366,%20Ciheulang,%20Kec.%20Ciparay,%20Kabupaten%20Bandung&t=&z=14&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-1">
+                    <img src="Logo-01_2.png" alt="Arena Usaha Logo" class="h-12 bg-white p-1 rounded mb-4">
+                    <p class="text-sm text-gray-400 mb-4">Spesialis pembuatan dan pemasangan Kusen Aluminium & Kayu serta Batu Alam berkualitas untuk keindahan bangunan Anda.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white text-lg font-bold mb-4">Tautan Cepat</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#beranda" class="hover:text-arena-blue transition-colors">Beranda</a></li>
+                        <li><a href="#tentang" class="hover:text-arena-blue transition-colors">Tentang Kami</a></li>
+                        <li><a href="#produk" class="hover:text-arena-blue transition-colors">Layanan & Produk</a></li>
+                        <li><a href="#portofolio" class="hover:text-arena-blue transition-colors">Portofolio Proyek</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white text-lg font-bold mb-4">Layanan Utama</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>Kusen Aluminium Minimalis</li>
+                        <li>Pintu & Jendela Kayu Solid</li>
+                        <li>Suplai Batu Andesit & Marmer</li>
+                        <li>Jasa Pemasangan Batu Alam</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white text-lg font-bold mb-4">Butuh Bantuan?</h4>
+                    <p class="text-sm text-gray-400 mb-4">Silakan hubungi kami untuk mendapatkan penawaran harga terbaik dan jadwal survei lokasi gratis.</p>
+                    <a href="https://wa.me/6285166146911" target="_blank" class="inline-block bg-green-500 text-white px-4 py-2 rounded text-sm font-bold hover:bg-green-600 transition-colors">
+                        <i class="fab fa-whatsapp mr-1"></i> WhatsApp Kami
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 Arena Usaha. Hak Cipta Dilindungi.</p>
+                <p class="mt-2 md:mt-0">Didesain untuk Profesionalitas dan Kualitas.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Logika Navbar Transparan ke Solid saat di-scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('py-0');
+                    // Tambahkan bayangan ekstra jika diperlukan saat scroll
+                } else {
+                    navbar.classList.remove('py-0');
+                }
+            });
+
+            // 2. Logika Mobile Menu Toggle
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            const icon = btn.querySelector('i');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                if(menu.classList.contains('hidden')){
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                }
+            });
+
+            // Tutup menu mobile saat link diklik
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+
+            // 3. Logika Filter Portofolio
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Hapus class active dari semua tombol
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-arena-blue', 'text-white');
+                        b.classList.add('bg-gray-800', 'text-gray-300');
+                    });
+                    
+                    // Tambahkan class active ke tombol yang diklik
+                    btn.classList.add('bg-arena-blue', 'text-white');
+                    btn.classList.remove('bg-gray-800', 'text-gray-300');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    // Filter item
+                    portfolioItems.forEach(item => {
+                        if (filterValue === 'all' || item.classList.contains(filterValue)) {
+                            item.style.display = 'block';
+                            // Sedikit animasi fade in
+                            item.style.opacity = '0';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transition = 'opacity 0.4s ease';
+                            }, 50);
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Update Link WhatsApp dengan nomor yang sebenarnya
+            // Ganti '6281234567890' di seluruh HTML dengan nomor WA Anda yang sebenarnya
+        });
+    </script>
+</body>
+</html>
